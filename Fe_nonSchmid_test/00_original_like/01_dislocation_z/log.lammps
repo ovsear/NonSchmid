@@ -1,0 +1,107 @@
+LAMMPS (2 Aug 2023 - Update 3)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+#LAMMPS input script for relaxing a dislocation
+
+units metal
+atom_style atomic
+
+boundary m m p
+read_data system.dat
+Reading data file ...
+  orthogonal box = (-63.368505 -60.807648 0) to (63.193162 60.807648 14.894771)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  19440 atoms
+  read_data CPU = 0.015 seconds
+
+print "Potential 2006--Chamati-H--Fe--LAMMPS--ipr1 listed in the NIST Interatomic Potentials Repository:"
+Potential 2006--Chamati-H--Fe--LAMMPS--ipr1 listed in the NIST Interatomic Potentials Repository:
+print "https://www.ctcms.nist.gov/potentials/entry/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2006--Chamati-H--Fe--LAMMPS--ipr1.html"
+https://www.ctcms.nist.gov/potentials/entry/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2006--Chamati-H--Fe--LAMMPS--ipr1.html
+print "Publication(s) related to the potential:"
+Publication(s) related to the potential:
+print "https://doi.org/10.1016/j.susc.2006.02.010"
+https://doi.org/10.1016/j.susc.2006.02.010
+print "Parameter file(s) can be downloaded at:"
+Parameter file(s) can be downloaded at:
+print "https://www.ctcms.nist.gov/potentials/Download/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2/Fe_Mishin2006.eam.alloy"
+https://www.ctcms.nist.gov/potentials/Download/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2/Fe_Mishin2006.eam.alloy
+
+pair_style eam/alloy
+pair_coeff * * Fe_Mishin2006.eam.alloy Fe Fe
+
+mass 1 55.847
+mass 2 55.847
+
+
+
+group move type 1
+10290 atoms in group move
+group hold subtract all move
+9150 atoms in group hold
+
+compute peatom all pe/atom
+
+dump first all custom 110000 *.dump id type x y z c_peatom
+dump_modify first format float %.13e
+thermo_style custom step pe
+
+fix nomove hold setforce 0.0 0.0 0.0
+
+
+
+min_modify dmax 0.01
+
+minimize 0.0 1e-06 100000 1000000
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.673367
+  ghost atom cutoff = 7.673367
+  binsize = 3.8366835, bins = 33 32 4
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 19.93 | 19.93 | 19.93 Mbytes
+   Step         PotEng    
+         0  -82058.963    
+       145  -82059.291    
+Loop time of 3.36713 on 1 procs for 145 steps with 19440 atoms
+
+99.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+     -82058.9628823495  -82059.2914830959  -82059.2914830959
+  Force two-norm initial, final = 1.1542142 1.0917535e-05
+  Force max component initial, final = 0.2286497 7.9897932e-07
+  Final line search alpha, max atom move = 0.5 3.9948966e-07
+  Iterations, force evaluations = 145 259
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.3106     | 3.3106     | 3.3106     |   0.0 | 98.32
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0072971  | 0.0072971  | 0.0072971  |   0.0 |  0.22
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0.0061936  | 0.0061936  | 0.0061936  |   0.0 |  0.18
+Other   |            | 0.04305    |            |       |  1.28
+
+Nlocal:          19440 ave       19440 max       19440 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:          20020 ave       20020 max       20020 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:    1.55711e+06 ave 1.55711e+06 max 1.55711e+06 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 1557114
+Ave neighs/atom = 80.098457
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:03

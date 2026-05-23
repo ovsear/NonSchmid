@@ -1,0 +1,95 @@
+
+#Apply strain states to a system and relax 
+
+units metal
+atom_style atomic
+
+boundary m m p
+read_data initial.dat
+
+
+pair_style eam/alloy 
+pair_coeff * * /media/lian/6450A73C965CB950/Data/NonSchmid/Fe_nonSchmid_test/00_original_like/potential/Fe_Mishin2006.eam.alloy Fe Fe
+
+mass 1 55.845
+mass 2 55.845
+
+
+
+
+
+#Make box triclinic to allow shear strains
+change_box      all triclinic
+
+#Get initial boundary dimensions
+variable        xmax equal xhi
+variable        xmin equal xlo
+variable        ymax equal yhi
+variable        ymin equal ylo
+variable        zmax equal zhi
+variable        zmin equal zlo
+
+#Define strain state to add every step
+variable        delta_strain_xx equal 0.0
+variable        delta_strain_yy equal 0.0
+variable        delta_strain_zz equal 0.0
+variable        delta_strain_xy equal 0.0
+variable        delta_strain_xz equal 0.0
+variable        delta_strain_yz equal 4.3103448275862066e-05
+
+#Define initial strain state to apply
+variable        initial_strain_xx equal 0.0
+variable        initial_strain_yy equal 0.0
+variable        initial_strain_zz equal 0.0
+variable        initial_strain_xy equal 0.0
+variable        initial_strain_xz equal 0.0
+variable        initial_strain_yz equal 0.0
+
+# Fix boundary region atoms
+group           move type 1
+group           hold subtract all move
+fix             nomove hold setforce 0.0 0.0 0.0
+
+#Define computed property variables
+compute         peatom all pe/atom
+variable        s_step equal 0
+thermo_style    custom step pe pxx pyy pzz pxy pxz pyz v_s_step
+thermo_modify format float %.13e
+
+dump            first all custom 10000000 *.dump id type x y z c_peatom
+
+#Run minimization on undeformed system
+minimize        0.0 1e-06 100000 1000000
+
+#Define dynamic variables that depend on the step number b
+variable        nxhi equal ${xmax}*(1+${delta_strain_xx}*v_b+${initial_strain_xx})
+variable        nxlo equal ${xmin}*(1+${delta_strain_xx}*v_b+${initial_strain_xx})
+variable        nyhi equal ${ymax}*(1+${delta_strain_yy}*v_b+${initial_strain_yy})
+variable        nylo equal ${ymin}*(1+${delta_strain_yy}*v_b+${initial_strain_yy})
+variable        nzhi equal ${zmax}*(1+${delta_strain_zz}*v_b+${initial_strain_zz})
+variable        nzlo equal ${zmin}*(1+${delta_strain_zz}*v_b+${initial_strain_zz})
+variable        nxy equal (${delta_strain_xy}*v_b+${initial_strain_xy})*(${ymax}-${ymin})
+variable        nxz equal (${delta_strain_xz}*v_b+${initial_strain_xz})*(${zmax}-${zmin})
+variable        nyz equal (${delta_strain_yz}*v_b+${initial_strain_yz})*(${zmax}-${zmin})
+variable        s_step equal v_b
+variable        b equal v_a-1
+
+#Start loop
+label           loopa
+variable        a loop 201
+
+#Redefine box dimensions for the strain state
+unfix           nomove
+change_box      all x final ${nxlo} ${nxhi} &
+                    y final ${nylo} ${nyhi} &
+                    z final ${nzlo} ${nzhi} &
+                    xy final ${nxy} &
+                    xz final ${nxz} &
+                    yz final ${nyz} remap units box
+fix             nomove hold setforce 0.0 0.0 0.0
+
+#Run minimization on deformed system
+minimize        0.0 1e-06 100000 1000000
+
+next            a
+jump            strain_system.in loopa

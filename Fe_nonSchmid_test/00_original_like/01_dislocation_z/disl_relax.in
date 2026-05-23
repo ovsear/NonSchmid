@@ -1,0 +1,39 @@
+#LAMMPS input script for relaxing a dislocation
+
+units metal
+atom_style atomic
+
+boundary m m p
+read_data system.dat
+
+print "Potential 2006--Chamati-H--Fe--LAMMPS--ipr1 listed in the NIST Interatomic Potentials Repository:"
+print "https://www.ctcms.nist.gov/potentials/entry/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2006--Chamati-H--Fe--LAMMPS--ipr1.html"
+print "Publication(s) related to the potential:"
+print "https://doi.org/10.1016/j.susc.2006.02.010"
+print "Parameter file(s) can be downloaded at:"
+print "https://www.ctcms.nist.gov/potentials/Download/2006--Chamati-H-Papanicolaou-N-I-Mishin-Y-Papaconstantopoulos-D-A--Fe/2/Fe_Mishin2006.eam.alloy"
+
+pair_style eam/alloy 
+pair_coeff * * Fe_Mishin2006.eam.alloy Fe Fe
+
+mass 1 55.847
+mass 2 55.847
+
+
+
+group move type 1
+group hold subtract all move
+
+compute peatom all pe/atom
+
+dump first all custom 110000 *.dump id type x y z c_peatom
+dump_modify first format float %.13e
+thermo_style custom step pe
+
+fix nomove hold setforce 0.0 0.0 0.0
+
+
+
+min_modify dmax 0.01
+
+minimize 0.0 1e-06 100000 1000000
