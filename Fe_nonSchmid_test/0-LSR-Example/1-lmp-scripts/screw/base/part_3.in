@@ -1,0 +1,25 @@
+variable zyTilt equal ${Lzy1}+(${a}-1)/(${N}-1)*(${Lzy2}-${Lzy1})
+
+variable xyTilt equal ${Lxy1}+(${a}-1)/(${N}-1)*(${Lxy2}-${Lxy1})
+
+change_box all yz final ${zyTilt} remap units box       
+
+change_box all xy final ${xyTilt} remap units box
+
+min_style cg
+minimize  ${Etol} ${Etol} 10000 10000
+
+min_style fire
+minimize  ${Etol} ${Etol} 10000 10000
+
+variable yTilt  equal ${zyTilt}*cos(${theta})+${xyTilt}*sin(${theta})
+variable strain equal ${yTilt}/${LY}
+variable PY equal (pyz*cos(${theta})+pxy*sin(${theta}))*0.1          #####MPa
+
+print "${strain} ${PY}" append strain-stress
+
+dump 1 all custom 1 dump.${a}.load id type x y z
+
+run 0
+undump 1
+

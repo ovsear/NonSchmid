@@ -1,0 +1,17 @@
+# Descriptor parameters generated in PyXtal_FF 
+
+# Required 
+rcutfac 4.7 
+twojmax 6 
+
+# Elements 
+
+nelems 5 
+elems Mo Nb Ta V W 
+radelems 0.5 0.5 0.5 0.5 0.5 
+welems 0.4 0.6 0.7 0.3 0.5 
+
+rfac0 0.99363 
+rmin0 0 
+switchflag 1 
+bzeroflag 0 
