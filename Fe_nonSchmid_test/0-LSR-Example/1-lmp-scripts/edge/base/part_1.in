@@ -1,0 +1,26 @@
+#shear loading for LSR. Line direction along z axis, slip direction along x axis and normal direction of glide plane along y direction.
+
+# ------- initialization      -------------------------------------------------
+units metal
+dimension 3
+boundary p p p
+
+
+         
+atom_style       atomic    
+read_data        {}  
+
+mass 1 95.95         #Mo
+mass 2 92.906        #Nb
+mass 3 180.947       #Ta
+mass 4 183.84        #W
+
+change_box all boundary p s p     
+change_box all triclinic
+
+# Potentials
+pair_style mliap model nn ../base/NN_weights.txt descriptor sna ../base/DescriptorParam.txt 
+pair_coeff * * Mo Nb Ta W
+
+neighbor        2.5  bin
+neigh_modify    delay 10 every 2 check yes one 30000 page 300000

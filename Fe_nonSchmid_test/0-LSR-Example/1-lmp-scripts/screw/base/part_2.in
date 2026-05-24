@@ -1,0 +1,58 @@
+# ------- timestep & log      -------------------------------------------------
+
+thermo_style custom step temp press pxx pyy pzz pxy pxz pyz xy xz yz pe
+thermo 10
+
+# ------- fixed region      -------------------------------------------------
+variable tmp0 equal "ylo+10"
+variable ylo0 equal ${tmp0}
+variable tmp1 equal "yhi-10"
+variable yhi0 equal ${tmp1}
+
+region upper block INF INF ${yhi0} INF INF INF units box
+region lower block INF INF INF ${ylo0} INF INF units box
+
+group  upper region upper
+group  lower region lower
+group  boundary union upper lower
+group  mobile subtract all boundary
+
+# ------- energy minimization -------------------------------------------------
+
+variable Etol equal 1.0e-12
+
+min_style cg
+# fix 1 all box/relax x 0 z 0 nreset 1
+minimize  ${Etol} ${Etol} 10000 10000
+# unfix 1
+
+min_style fire
+minimize  ${Etol} ${Etol} 100000 100000
+
+dump 1 all custom 1 dump.0.load id type x y z
+
+run 0
+undump 1
+
+# ------- MS Load ---------
+
+fix freeze boundary setforce NULL NULL 0.0
+
+variable LY equal ly
+
+variable Eel1   equal  0.00
+variable Eel2   equal  0.015
+
+variable theta equal 0        # in units of radian
+
+variable Epzy   equal  yz/${LY}
+variable Epxy   equal  xy/${LY}
+
+variable  Lzy1  equal   (${Epzy}+${Eel1})*${LY}*cos(${theta})
+variable  Lzy2  equal   (${Epzy}+${Eel2})*${LY}*cos(${theta})
+
+variable  Lxy1  equal   (${Epxy}+${Eel1})*${LY}*sin(${theta})
+variable  Lxy2  equal   (${Epxy}+${Eel2})*${LY}*sin(${theta})
+
+variable N equal 2001
+variable a internal 1
