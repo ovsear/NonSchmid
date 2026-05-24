@@ -1,0 +1,71 @@
+========================================
+Running iprPy-equivalent DXA-CRSS job: D_press_chi_p0_t1_p0_t2_p0_p_m1
+chi_angle = 0.0
+tau_1_GPa = 0.0
+tau_2_GPa = 0.0
+press_GPa = -1.0
+rss_per_step_GPa = 0.005
+rss_steps = 500
+DXA uses previous-frame displacement
+DXA_USE_FRACTIONAL = True
+DXA_DISP_THRESHOLD_FRAC = 0.006
+DXA_DISP_THRESHOLD_A = 0.8
+========================================
+Saved crss_raw.csv, dxa_core_track.csv and summary.json
+summary = {
+    "job_name": "D_press_chi_p0_t1_p0_t2_p0_p_m1",
+    "chi_angle": 0.0,
+    "tau_1_GPa": 0.0,
+    "tau_2_GPa": 0.0,
+    "press_GPa": -1.0,
+    "rss_per_step_GPa": 0.005,
+    "rss_steps": 500,
+    "dxa_jump_detected": true,
+    "critical_step": 160,
+    "crss_GPa": 0.8,
+    "jump_info": {
+        "strain_step": 160,
+        "rss_GPa": 0.8,
+        "E_total_eV": -82053.00434527332,
+        "p_xx_GPa": -0.9760024080356124,
+        "p_yy_GPa": -1.004680097298659,
+        "p_zz_GPa": -1.145892795055249,
+        "p_xy_GPa": -0.182645523319922,
+        "p_xz_GPa": -0.024543532454750362,
+        "p_yz_GPa": -0.41562206580442107,
+        "dxa_status": "ok",
+        "x_core": 3.514335875533745,
+        "y_core": 0.5051561182724346,
+        "z_core": 17.754928775033687,
+        "sx_core": 0.5284084923547943,
+        "sy_core": 0.5032722590875023,
+        "sz_core": 1.189792025899434,
+        "n_dxa_lines": 1,
+        "n_line_points": 4,
+        "z_span": 14.9227162298484,
+        "box_lz": 14.923069778055964,
+        "z_span_frac": 0.9999763086139231,
+        "dx_from_ref_A": 3.5619283932097634,
+        "dy_from_ref_A": 0.8310767874649229,
+        "dr_from_ref_A": 3.657597914617858,
+        "dsx_from_ref": 0.028091113353892472,
+        "dsy_from_ref": 0.005947172031806558,
+        "dr_from_ref_frac": 0.028713751141868214,
+        "dx_from_prev_A": 2.3759159905278504,
+        "dy_from_prev_A": 0.12578517456597704,
+        "dr_from_prev_A": 2.3792433049578032,
+        "dsx_from_prev": 0.018737638167144688,
+        "dsy_from_prev": -5.032992263376279e-05,
+        "dr_from_prev_frac": 0.01873770576095029
+    },
+    "criterion": "previous_frame_dxa_core_displacement",
+    "dxa_disp_threshold_A": 0.8,
+    "dxa_disp_threshold_frac": 0.006,
+    "dxa_use_fractional": true,
+    "dxa_ignore_steps_leq": 5,
+    "dxa_min_points": 4,
+    "dxa_min_z_span_frac": 0.6,
+    "C11_GPa": 243.0,
+    "C12_GPa": 145.0,
+    "C44_GPa": 116.0
+}

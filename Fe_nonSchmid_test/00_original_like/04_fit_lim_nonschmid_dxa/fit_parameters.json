@@ -1,0 +1,62 @@
+{
+    "tauP_GPa": 0.9775297789576284,
+    "limC1": 0.1721933081112039,
+    "limC2": 0.12780445914845584,
+    "limC3": 0.48366291369573144,
+    "limC4": -0.6701441888013477,
+    "limC5": 0.35872950742926213,
+    "lim_c_line_for_DAMASK": "lim_c 0.1721933081 0.1278044591 0.4836629137 -0.6701441888 0.3587295074",
+    "basis": {
+        "m_slip_direction": [
+            0.0,
+            0.0,
+            1.0
+        ],
+        "n_slip_plane_normal": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "t_transverse_m_cross_n": [
+            -1.0,
+            0.0,
+            0.0
+        ]
+    },
+    "data_selection": {
+        "fit_groups": [
+            "A_base",
+            "B_tau1",
+            "C_tau2",
+            "D_press"
+        ],
+        "exclude_groups": [
+            "E_combo"
+        ],
+        "use_pressure_cases": true,
+        "require_dxa_jump": true,
+        "valid_statuses": [
+            "finished",
+            "skipped_existing"
+        ],
+        "min_crss_GPa": null,
+        "max_crss_GPa": null,
+        "manual_validation_csv": null
+    },
+    "metrics": {
+        "n_points": 170,
+        "rank": 6,
+        "singular_values": [
+            13.040507723953372,
+            8.725015084446362,
+            4.123212551581976,
+            0.9346921519436769,
+            0.5735060602281102,
+            0.3367391160684956
+        ],
+        "condition_number": 38.72584770134284,
+        "rmse_tau_GPa": 0.02445130970779349,
+        "rmse_crss_GPa": 0.025533353946703828,
+        "max_abs_crss_residual_GPa": 0.12117135282152625
+    }
+}

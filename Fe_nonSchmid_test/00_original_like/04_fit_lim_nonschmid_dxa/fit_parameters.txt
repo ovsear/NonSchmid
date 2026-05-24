@@ -1,0 +1,28 @@
+Fitted Lim non-Schmid parameters
+================================
+tauP_GPa = 0.977529778958
+limC1    = 0.172193308111
+limC2    = 0.127804459148
+limC3    = 0.483662913696
+limC4    = -0.670144188801
+limC5    = 0.358729507429
+
+DAMASK material.config line:
+lim_c 0.1721933081 0.1278044591 0.4836629137 -0.6701441888 0.3587295074
+
+Metrics:
+n_points: 170
+rank: 6
+singular_values: [13.040507723953372, 8.725015084446362, 4.123212551581976, 0.9346921519436769, 0.5735060602281102, 0.3367391160684956]
+condition_number: 38.72584770134284
+rmse_tau_GPa: 0.02445130970779349
+rmse_crss_GPa: 0.025533353946703828
+max_abs_crss_residual_GPa: 0.12117135282152625
+
+Input CRSS summary by group:
+         count    min    max      mean
+group                                 
+A_base      11  0.970  1.200  1.031364
+B_tau1      55  0.805  1.295  1.014182
+C_tau2      55  0.915  1.205  1.013000
+D_press     49  0.795  1.520  1.059898
